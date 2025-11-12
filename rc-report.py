@@ -246,6 +246,7 @@ def main():
         sys.exit(1)
 
     S = requests.Session()
+    S.headers['User-Agent'] = 'RecentChanges report' # necessary to work on Wikimedia sites; see https://phabricator.wikimedia.org/T400119
     BASE_DOMAIN = os.getenv('BASE_DOMAIN')
     URL = f"https://{BASE_DOMAIN}/w/api.php"
     BASE_URL = f"https://{BASE_DOMAIN}"
